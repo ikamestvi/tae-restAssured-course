@@ -14,6 +14,8 @@ import static org.hamcrest.Matchers.*;
 
 
 public class homework1 {
+    //პირველი დავალების სავარჯიშოები
+
 
     @Test(priority = 1, description = "გამოიძახეთ GET /api/users?page=1 და დაბეჭდეთ მიღებული Response Body.")
     public void usersPage(){

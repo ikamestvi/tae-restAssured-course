@@ -32,36 +32,47 @@ public class GetBookingTest {
 
 
 
-    @Test(priority = 2, description = "ჩემი შექმნილი იუზერის მონაცემების წამოღება და შემოწმება")
-    public void createAndGetBooking(){
+    @Test(priority = 2, description = "ჩემი შექმნილი იუზერის მონაცემების წამოღება და შემოწმება მოდელის გარეშე")
+    public void createAndGetBooking() {
         String firstname = "ika" + System.currentTimeMillis();
         String lastname = "mestvi" + System.currentTimeMillis();
         int totalprice = 100 + (int) (Math.random() * 900);
 
-        BookingDates bookingDates = new BookingDates(
-                "2026-09-10",
-                "2026-09-15"
-        );
-
-        BookingRequestModel bookingRequestModel = new BookingRequestModel(
-                firstname,
-                lastname,
-                totalprice,
-                true,
-                bookingDates,
-                "Breakfast"
-        );
-
 
         BookingClient bookingClient = new BookingClient();
-        Response postResponse = bookingClient.createBookingModel(bookingRequestModel);
+
+
+        Response postResponse = bookingClient.createBooking(
+                firstname,
+                lastname,
+                totalprice
+        );
+
+
+        postResponse.then().statusCode(200);
         int bookingId = postResponse.jsonPath().getInt("bookingid");
+        assertNotNull(bookingId);
 
+
+        //get წამოღება
         Response getResponse = bookingClient.getBooking(bookingId);
-        String name = getResponse.jsonPath().getString("firstname");
-        String lname = getResponse.jsonPath().getString("lastname");
+        getResponse.then().statusCode(200);
 
-        assertEquals(firstname, name);
+
+        String fname = getResponse.jsonPath().getString("firstname");
+        String lname = getResponse.jsonPath().getString("lastname");
+        int tprice = getResponse.jsonPath().getInt("totalprice");
+        String additionalneeds = getResponse.jsonPath().getString("additionalneeds");
+
+
+        assertEquals(firstname, fname);
         assertEquals(lastname, lname);
+        assertEquals(totalprice, tprice);
+        assertEquals("Breakfast", additionalneeds);
+
+
+        System.out.println("id: " + getResponse);
+        System.out.println("Status code: " + getResponse.statusCode());
+        System.out.println("Response: " + getResponse.asPrettyString());
     }
 }

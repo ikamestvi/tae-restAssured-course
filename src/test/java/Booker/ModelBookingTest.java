@@ -11,7 +11,7 @@ import static org.testng.Assert.assertTrue;
 
 
 public class ModelBookingTest {
-
+    //serialization Test
     @Test
     public void modelBookingTest(){
         String firstname = "ika" + System.currentTimeMillis();

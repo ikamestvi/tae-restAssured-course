@@ -4,10 +4,11 @@ import Models.BookingDates;
 import Models.BookingRequestModel;
 import booker.BookingClient;
 import io.restassured.response.Response;
-import org.testng.Assert;
 import org.testng.annotations.Test;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
 
-import static org.testng.AssertJUnit.assertTrue;
+
 
 public class ModelBookingTest {
 
@@ -42,9 +43,9 @@ public class ModelBookingTest {
         int bookingId = response.jsonPath().getInt("bookingid");
         assertTrue(bookingId>0);
 
-        Assert.assertEquals(firstname, response.jsonPath().getString("booking.firstname"));
-        Assert.assertEquals(lastname, response.jsonPath().getString("booking.lastname"));
-        Assert.assertEquals(totalprice, response.jsonPath().getInt("booking.totalprice"));
+        assertEquals(firstname, response.jsonPath().getString("booking.firstname"));
+        assertEquals(lastname, response.jsonPath().getString("booking.lastname"));
+        assertEquals(totalprice, response.jsonPath().getInt("booking.totalprice"));
         System.out.println("Booking ID: " + bookingId);
     }
 }

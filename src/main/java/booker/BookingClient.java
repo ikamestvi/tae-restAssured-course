@@ -2,6 +2,9 @@ package booker;
 
 import Models.BookingRequestModel;
 import io.restassured.response.Response;
+
+import java.util.List;
+
 import static io.restassured.RestAssured.given;
 
 public class BookingClient {
@@ -37,10 +40,6 @@ public class BookingClient {
                 .response();
     }
 
-
-
-
-
     public Response createBookingModel(BookingRequestModel booking){
         return given()
                 .baseUri(BASE_URL)
@@ -53,4 +52,36 @@ public class BookingClient {
                 .extract()
                 .response();
     }
+
+
+
+    public Response getBooking(int bookingId){
+        return given()
+                .baseUri(BASE_URL)
+                .when()
+                .get("/booking/"+bookingId)
+                .then()
+                .extract()
+                .response();
+    }
+
+
+    public int getBookingIds(){
+        Response idResponse = given()
+                .baseUri(BASE_URL)
+                .when()
+                .get("/booking/")
+                .then()
+                .extract()
+                .response();
+
+
+        List<Integer> bookingIds = idResponse.jsonPath().getList("bookingid", Integer.class);
+        int randomIndex = (int)(Math.random() * bookingIds.size());
+
+        return bookingIds.get(randomIndex);
+    }
+
+
+
 }

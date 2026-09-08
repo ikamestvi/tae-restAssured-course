@@ -1,5 +1,6 @@
 package booker;
 
+import Models.BookingRequestModel;
 import io.restassured.response.Response;
 import static io.restassured.RestAssured.given;
 
@@ -25,15 +26,30 @@ public class BookingClient {
                 lastName,
                 totalPrice
         );
-
-
         return given()
                 .baseUri(BASE_URL)
                 .contentType("application/json")
-                .body(requestBody) .log().all()
+                .body(requestBody)
                 .when()
                 .post("/booking")
                 .then()
+                .extract()
+                .response();
+    }
+
+
+
+
+
+    public Response createBookingModel(BookingRequestModel booking){
+        return given()
+                .baseUri(BASE_URL)
+                .contentType("application/json")
+                .body(booking)
+                .when()
+                .post("/booking")
+                .then()
+                .log().all()
                 .extract()
                 .response();
     }
